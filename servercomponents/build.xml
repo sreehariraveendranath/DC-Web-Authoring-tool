@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Licensed Materials - Property of IBM                           -->
+<!-- 5725-B69 5655-Y17 5724-Y00 5724-Y17 5655-V84                   -->
+<!-- Copyright IBM Corp. 2009, 2023. All Rights Reserved            -->
+<!-- US Government Users Restricted Rights - Use, duplication or    -->
+<!-- disclosure restricted by GSA ADP Schedule Contract with        -->
+<!-- IBM Corp.                                                      -->
+<project name="Web Component Sample for Rule Editing" default="run" basedir=".">
+
+    <description>How to use web components for rule editing</description>
+
+    <!-- <property file="${basedir}/build.properties" /> -->
+
+    <!-- change the dc.home to the path of the installed decision center directory if needed -->
+    <property name="dc.home" location="${basedir}/../../.." />
+    <echo message="dc.home is ${dc.home}" />
+    <property name="teamserver.home" value="${dc.home}/teamserver" />
+    <property file="${dc.home}/shared/samplesServer/wlp/build.properties" />
+
+    <!-- <property file="${data.home}/was.properties" /> -->
+    <property name="jrules.wlp.scripts.dir" value="${dc.home}/shared/samplesServer/wlp" />
+    <import file="${jrules.wlp.scripts.dir}/build.xml" />
+
+    <import file="${teamserver.home}/lib/classpath-teamserver.xml" />
+    <property name="build.dir" location="build" />
+    <property name="teamserver.appli.source" value="${teamserver.home}/applicationservers/WLP/decisioncenter.war"/>
+    <property name="dojo.lib" value="dist/**" />
+    <property name="js.target" value="${build.dir}/js" />
+    <property name="dojo.target" value="${js.target}/dojo" />
+
+    <path id="project.classpath">
+        <path refid="teamserver.classpath" />
+        <fileset dir="${teamserver.home}/lib">
+            <include name="json*.jar" />
+            <include name="bdsl-core-dt.jar" />
+            <include name="bdsl-web-dt.jar" />
+            <include name="bdsl-dtx-core.jar" />
+            <include name="javax.servlet-api*.jar" />
+        </fileset>
+    </path>
+
+    <path id="run.classpath">
+        <path refid="project.classpath" />
+        <pathelement location="${basedir}/classes" />
+    </path>
+
+    <target name="cleanIntermediateFiles">
+        <delete dir="${build.dir}" />
+        <delete dir="${basedir}/classes" failonerror="false" />
+    </target>
+
+    <target name="clean" depends="cleanIntermediateFiles">
+        <delete file="${basedir}/dcclient.war" failonerror="false" />
+    </target>
+
+    <!-- Get the original descriptor -->
+    <target name="extractOriginal">
+        <mkdir dir="${basedir}/classes" />
+        <mkdir dir="${build.dir}/sourceWar" />
+        <unzip src="${teamserver.appli.source}" dest="${build.dir}/sourceWar">
+            <patternset>
+                <include name="js/${dojo.lib}/**" />
+                <include name="js/intellimirror/**" />
+                <include name="js/dtrbundle/**" />
+            </patternset>
+        </unzip>
+        <mkdir dir="${dojo.target}" />
+        <path id="package_name">
+            <dirset dir="${build.dir}/sourceWar/js/dist/">
+                <include name="8.*" />
+            </dirset>
+        </path>
+        <property name="package.name" refid="package_name" />
+        <echo message="${package.name}" />
+        <move todir="${dojo.target}">
+            <fileset dir="${package.name}">
+                <include name="dojo/**" />
+                <include name="dijit/**" />
+                <include name="dojox/**" />
+                <include name="gridx/**" />
+            </fileset>
+        </move>
+        <move todir="${js.target}">
+            <fileset dir="${package.name}">
+                <include name="com/ibm/rules/bdsl/dtx/**" />
+                <include name="com/ibm/bdsl/web/**" />
+            </fileset>
+            <fileset dir="${build.dir}/sourceWar/js">
+                <include name="intellimirror/**" />
+                <include name="dtrbundle/**" />
+            </fileset>
+        </move>
+        <copy file="${basedir}/src/com/ibm/rules/web/sample/servlet/command/dt/EmptyDecisionTable.dta" todir="${basedir}/classes/com/ibm/rules/web/sample/servlet/command/dt" />
+    </target>
+
+    <target name="build" depends="clean, extractOriginal">
+        <javac includeantruntime="false" destdir="${basedir}/classes" nowarn="true" source="1.7" target="1.7"
+            debug="true" fork="true">
+            <src path="${basedir}/src" />
+            <classpath refid="project.classpath" />
+        </javac>
+        <copy todir="${basedir}/classes">
+            <fileset dir="${basedir}/data">
+                <include name="*.properties" />
+            </fileset>
+        </copy>
+    </target>
+
+    <target name="war" depends="build">
+        <war destfile="${basedir}/dcclient.war" webxml="${basedir}/webapp/WEB-INF/web.xml">
+            <fileset dir="${build.dir}">
+                <include name="js/**/*" />
+            </fileset>
+            <fileset dir="${basedir}/webapp/">
+                <include name="*.jsp" />
+                <include name="*.ico" />
+                <include name="css/*.*" />
+                <include name="*.js" />
+                <include name="images/*.*" />
+            </fileset>
+            <lib dir="${wlp.home}/lib/">
+                <include name="com.ibm.*.apache.commons.digester.*.jar" />
+                <include name="com.ibm.*.apache.commons.collections.*.jar" />
+                <include name="com.ibm.*.apache.commons.logging.*.jar" />
+                <include name="com.ibm.*.apache.commons.beanutils.*.jar" />
+            </lib>
+            <lib dir="${teamserver.home}/lib">
+                <include name="json*.jar" />
+                <include name="bdsl-core-dt.jar" />
+                <include name="bdsl-web-dt.jar" />
+                <include name="bdsl-dtx-core.jar" />
+                <include name="aopalliance-*.jar" />
+                <include name="commons-logging-*.jar" />
+                <include name="commons-el-*.jar" />
+                <include name="httpclient-*.jar" />
+                <include name="httpcore-*.jar" />
+                <include name="commons-codec-*.jar" />
+                <include name="spring-*.jar" />
+                <include name="icu*.jar" />
+                <include name="jdom-*.jar" />
+                <include name="guava-*.jar" />
+                <include name="jrules-engine.jar" />
+                <include name="jrules-language.jar" />
+                <include name="jrules-ruleartifacts.jar" />
+                <include name="jrules-teamserver.jar" />
+                <include name="jrules-model-dataaccess.jar" />
+                <include name="jrules-synchronization.jar" />
+                <include name="jrules-res-tools.jar" />
+                <include name="jrules-validation.jar" />
+                <include name="jrules-dataaccess-rs4j.jar" />
+                <include name="jrules-decisionservice-model.jar" />
+                <include name="jackson-core-*.jar" />
+            </lib>
+            <lib dir="${teamserver.home}/lib/eclipse_plugins">
+                <include name="org.eclipse.emf.common_*.jar" />
+                <include name="org.eclipse.emf.ecore_*.jar" />
+                <include name="org.eclipse.emf.ecore.edit_*.jar" />
+                <include name="org.eclipse.emf.ecore-xmi_*.jar" />
+                <include name="org.eclipse.emf.mapping_*.jar" />
+                <include name="org.eclipse.emf.mapping.ecore2ecore_*.jar" />
+            </lib>
+            <classes dir="${basedir}/classes" />
+        </war>
+    </target>
+
+
+    <target name="deploy" depends="war">
+        <module.deploy path="${basedir}/dcclient.war" />
+        <echo message="Application deployed." />
+    </target>
+
+    <target name="run.remove.permission" depends="build" description="Restore the loanvalidation project permissions">
+        <java failonerror="true" classpathref="run.classpath" classname="com.ibm.rules.web.sample.utils.PermissionHelper">
+            <arg value="remove" />
+        </java>
+    </target>
+
+    <target name="run.install.permission" depends="build">
+        <echo message="Installing permission on Loan Validation Service." />
+        <java failonerror="true" classpathref="run.classpath" classname="com.ibm.rules.web.sample.utils.PermissionHelper"/>
+    </target>
+
+    <target name="run" depends="deploy">
+        <antcall target="run.install.permission" />
+	    <antcall target="cleanIntermediateFiles"/>
+        <echo message="The application has been deployed. Open your browser and navigate to dcclient"/>
+    </target>
+
+</project>

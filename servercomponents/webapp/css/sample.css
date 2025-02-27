@@ -1,0 +1,89 @@
+/*
+ * Licensed Materials - Property of IBM                           
+ * 5725-B69 5655-Y17                                              
+ * Copyright IBM Corp. 2013, 2020. All Rights Reserved            
+ * US Government Users Restricted Rights - Use, duplication or    
+ * disclosure restricted by GSA ADP Schedule Contract with        
+ * IBM Corp.                                                      
+ */
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, pre, a, code,
+img, q, s, strong, b, u, i,
+dl, dt, dd, ol, ul, li, form, label,
+table, caption, tbody, tfoot, thead, tr, th, td {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+
+/* harmonizes carbon and dojo font sizes */
+html {
+    font-size: 16px;
+}
+.panel {
+    font-size: 14px;
+}
+
+body {
+    color: #181f24;
+}
+
+#ruleCreate .dijitDialogPaneContent, #dtCreate .dijitDialogPaneContent {
+    background: #ffffff;
+}
+
+#sampleContainer {
+	height:100%;width: 100%;min-height: 300px;
+	margin-bottom:15px;
+	padding-bottom:10px;
+	display: block;
+    overflow: auto;
+    margin: auto;
+}
+
+#tabs, #tabs_tablist, #rulePane, #ruleHeaderDiv, #ruleChoice, #ruleedit_container, #dtPane,
+#dtHeaderContainer, #dtMgmt, #dtChoice, #edit_container, #borderContainerRule,
+#ruleHeaderDiv_splitter, #borderContainer, #gridPanel, #ruleGridPanel, #dtHeaderContainer_splitter {
+    
+}
+
+/* fixes tab labels showing inside decision table modals */
+#tabs_tablist {
+    z-index: 0;
+}
+
+#ruleGridPanel, #gridPanel{
+	padding:0px;
+}
+
+#ruleChoice, #ruleedit_container, #dtChoice, #dtMgmt, #dtDetailsMgmt {
+    margin: 5px;
+}
+
+#ruleEditor, #dtxEditor{
+	height:98%;
+	border:none;
+	max-width:1030px;
+}
+
+#dtPane, #rulePane{
+	padding:2px;
+}
+
+#dtxEditor {
+    font-weight: 400;
+    font-family: "IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+
+
+
