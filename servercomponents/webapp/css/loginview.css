@@ -1,0 +1,133 @@
+/*
+ * Licensed Materials - Property of IBM                           
+ * 5725-B69 5655-Y17                                              
+ * Copyright IBM Corp. 2013, 2020. All Rights Reserved            
+ * US Government Users Restricted Rights - Use, duplication or    
+ * disclosure restricted by GSA ADP Schedule Contract with        
+ * IBM Corp.                                                      
+ */
+
+/******************************************
+ * LOGIN
+ *****************************************/
+#borderContainer {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    display: block;
+    overflow: auto;
+    background: #2A2D2F;
+    background: -webkit-gradient(linear, 0 0, 0 bottom, from(#2A2D2F), to(#898989)) #2A2D2F;
+    background: -webkit-linear-gradient(#2A2D2F, #898989) #2A2D2F;
+    background: -moz-linear-gradient(#2A2D2F, #898989) #2A2D2F;
+    background: -ms-linear-gradient(#2A2D2F, #898989) #2A2D2F;
+    background: -o-linear-gradient(#2A2D2F, #898989) #2A2D2F;
+    background: linear-gradient(#2A2D2F, #898989) #2A2D2F;
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#2A2D2F', endColorstr='#898989');
+}
+
+#borderContainer .login {
+    position: relative;
+    font-size: 12px;
+    font-family: regular, Arial, sans-serif;
+    width: 400px;
+    min-height: 200px;
+    margin: 200px auto auto;
+    left: -25px;
+}
+
+.login .loginfields {
+    background: #FFF;
+    width: 400px;
+    min-height: 200px;
+    padding: 25px;
+    border-radius: 8px;
+    -webkit-border-radius: 8px;
+    -moz-border-radius: 8px;
+    -webkit-box-shadow: #666 1px 2px 5px;
+    -moz-box-shadow: #666 1px 2px 5px;
+    box-shadow: #666 1px 2px 5px;
+}
+
+.login .form {
+    width: 400px;
+}
+
+#login_license {
+    color: #FFF;
+    text-align: center;
+    margin: 4px auto;
+    width: 450px;
+    font-size: 12px;
+}
+
+#IBM_logo {
+    position: absolute;
+    left: 0;
+    top: -90px;
+    width: 116px;
+    height: 44px;
+    display: block;
+    background: url(../images/login_IBM_logo_116.png) no-repeat transparent left center;
+}
+
+.login .title {
+    position: absolute;
+    left: 0;
+    top: -35px;
+    color: #FFF;
+    font-family: Arial, Verdana, Helvetica, Tahoma, sans-serif;
+    font-size: 24px;
+    padding: 0 0 10px;
+    width: 100%;
+}
+
+.login .field {
+    margin: 0 0 10px 0;
+}
+
+.login .field label {
+    margin: 0 0 5px;
+    display: inline-block;
+    font-size: 16px;
+    font-weight: normal;
+    color: #000;
+}
+
+.login .field input {
+    border: 1px solid #CCC;
+    color: #223355;
+    font-size: 18px;
+    padding: 3px 5px;
+    width: 388px;
+}
+
+.dijit_a11y .login .field input {
+    border: medium outset #999 !important;
+}
+
+.login .buttons {
+    display: inline-block;
+    float: right;
+    margin: 25px 0 0 0;
+    position: relative;
+}
+
+.login .buttons .loginButton {
+    font-size: 16px;
+    padding: 10px;
+}
+
+.login .error {
+    display: inline-block;
+    font: normal 14px Arial, Sans-serif;
+    color: #63270c;
+    float: left;
+    margin-top: 10px;
+    background-color: #FBCDB3;
+    border: 1px solid #CD462F;
+    border-radius: 5px 5px 5px 5px;
+    -moz-border-radius: 5px;
+    padding: 5px;
+    width: 388px;
+}

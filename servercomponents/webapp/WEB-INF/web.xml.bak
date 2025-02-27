@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Licensed Materials - Property of IBM                           -->
+<!-- 5725-B69 5655-Y17                                              -->
+<!-- Copyright IBM Corp. 2013, 2020. All Rights Reserved            -->
+<!-- US Government Users Restricted Rights - Use, duplication or    -->
+<!-- disclosure restricted by GSA ADP Schedule Contract with        -->
+<!-- IBM Corp.                                                      -->
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://java.sun.com/xml/ns/javaee"
+         xmlns:web="http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd"
+         xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd"
+         id="WebApp_ID" version="2.5">
+
+    <display-name>DCClient</display-name>
+
+    <welcome-file-list>
+        <welcome-file>login.jsp</welcome-file>
+    </welcome-file-list>
+
+	<!-- Rule Editor configuration -->
+
+    <servlet>
+        <servlet-name>RuleEditorServlet</servlet-name>
+        <servlet-class>com.ibm.rules.web.sample.servlet.RuleEditorServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>RuleEditorServlet</servlet-name>
+        <url-pattern>/ruleeditor</url-pattern>
+        <url-pattern>/ruleeditor/*</url-pattern>
+    </servlet-mapping>
+ 
+	<!-- Decision Table configuration -->
+
+	<servlet>
+        <servlet-name>DecisionTableEditorServlet</servlet-name>
+        <servlet-class>com.ibm.rules.web.sample.servlet.DecisionTableEditorServlet</servlet-class>
+    </servlet>
+
+	<servlet-mapping>
+        <servlet-name>DecisionTableEditorServlet</servlet-name>
+        <url-pattern>/dteditor</url-pattern>
+        <url-pattern>/dteditor/*</url-pattern>
+    </servlet-mapping>
+
+
+	<!-- Project management (project list / change current project) -->
+
+	<servlet>
+        <servlet-name>AppServlet</servlet-name>
+        <servlet-class>com.ibm.rules.web.sample.servlet.AppServlet</servlet-class>
+    </servlet>
+
+	<servlet-mapping>
+        <servlet-name>AppServlet</servlet-name>
+        <url-pattern>/app</url-pattern>
+        <url-pattern>/app/*</url-pattern>
+    </servlet-mapping> 
+
+	<jsp-config>
+		<jsp-property-group>
+			<url-pattern>*.jsp</url-pattern>
+			<page-encoding>UTF-8</page-encoding>
+		</jsp-property-group>
+	</jsp-config>
+	
+	<filter>
+		<filter-name>sessionfilter</filter-name>
+		<filter-class>com.ibm.rules.decisioncenter.web.core.filters.RemoteSessionFilter</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>sessionfilter</filter-name>
+		<servlet-name>AppServlet</servlet-name>
+	</filter-mapping>
+	<filter-mapping>
+		<filter-name>sessionfilter</filter-name>
+		<servlet-name>RuleEditorServlet</servlet-name>
+	</filter-mapping>
+	<filter-mapping>
+		<filter-name>sessionfilter</filter-name>
+		<servlet-name>DecisionTableEditorServlet</servlet-name>
+	</filter-mapping>
+
+</web-app>
