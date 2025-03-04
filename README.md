@@ -1,5 +1,4 @@
 # Web-Authoring-custom-value-editor-integration
-![Build Status]([[BUILD_STATUS_URL]])
 
 ## Features
 This is the source code of dcclient Web Authoring app after enhanced to include custom value editor.
