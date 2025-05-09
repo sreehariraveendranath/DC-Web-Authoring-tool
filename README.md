@@ -3,20 +3,19 @@
 ## Features
 This is the source code of dcclient Web Authoring app after enhanced to include custom value editor.
 
-## Requirements
-  1. Copy and Replace the businessvalueeditor folder from repo to <ODM Install Dir>/teamserver/samples
-  2. Copy and Replace the servercomponents folder from repo to <ODM Install Dir>/teamserver/samples*
-  3. Build the dcclient.war using ant command from Sample commands.
-  4. Build businessvalueeditor using ant command from Sample commands.
-  5. Integrate businessvalueeditor jar files to WEB_INF/lib, web.xml(Only servlet addition part without security constratints), js file with dcclient war.
-  6. Verify web.xml of dcclient is only added with sample valueeditor servlet addition.
-  7. If Decision table is not loading properly, hardcode config.profile.dtCompactMode variable in DecisionTable.js to false.
+<img width="1295" alt="Screenshot 2025-05-09 at 4 06 37 PM" src="https://github.ibm.com/odm-l3-services/Web-Authoring-custom-value-editor-integration/assets/450701/c13206ae-75eb-4777-8111-e53688227400">
 
-## Contributing
-- describe
+## Requirements
+ 1. Need to install ODM 8.11 or 8.12 version. This is tested with both these versions
 
 ## Deployment
-- describe
+ 1. Copy and Replace the businessvalueeditor folder from repo to <ODM Install Dir>/teamserver/samples
+  2. Copy and Replace the servercomponents folder from repo to <ODM Install Dir>/teamserver/samples
+  3. Build the dcclient.war using ant command from Sample commands(build,war).
+  4. Build businessvalueeditor using ant command from Sample commands(repack, run).
+  5. Integrate businessvalueeditor jar files from /ODM_dir/teamserver/samples/businessvalueeditor/build/lib(servervalueeditor.jar, servervaluetranslator.jar) to WEB_INF/lib and web.xml(Only servlet addition part without security constratints), js files(businessvalueeditor/build/webresources/js) with dcclient war.
+  6. Verify web.xml of dcclient is only added with sample valueeditor servlet addition.
+  7. If Decision table is not loading properly, hardcode config.profile.dtCompactMode variable in DecisionTable.js to false.
 
 # Issues and contributions
 For issues relating specifically to this repository, please use the [GitHub issue tracker](../../issues).
