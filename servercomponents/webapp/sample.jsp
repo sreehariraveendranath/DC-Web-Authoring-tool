@@ -226,13 +226,14 @@
                     };
 
                     // Create a new Rule Editor
-                    createRuleEditor = function (ruleText,valueRuleEditors) {
+                    createRuleEditor = function (ruleText,valueRuleEditors,ruleName) {
                         var ruleEditor =
                             new DojoIntelliTextEditorDecorated({
                                 id : 'ruleEditor',
                                 handlerUrl : '${pageContext.request.contextPath}/ruleeditor',
                                 value : ruleText,
-								valueEditors : valueRuleEditors
+								valueEditors : valueRuleEditors,
+								customParameters : [ruleName]
                             }, domConstruct.create('div', null, 'ruleGridPanel'));
                         ruleEditor.startup();
                         registry.byId("borderContainerRule").resize();
@@ -435,7 +436,7 @@
                                             displayError(response);
                                         } else {
 											requireAndBuild(response.valueEditors);
-                                            ruleEditor = createRuleEditor(response.data,response.valueEditors);
+                                            ruleEditor = createRuleEditor(response.data,response.valueEditors,newValue);
                                         }
                                     });
                                 } else { // Nothing selected
