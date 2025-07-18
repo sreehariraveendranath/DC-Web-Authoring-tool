@@ -64,12 +64,12 @@
 		<mkdir dir="${webresources.dir}/js/custom/valueeditors" />
 		<copy file="${js.dir}/OfferValueEditor.js" todir="${webresources.dir}/js/custom/valueeditors" />
 		<mkdir dir="${webresources.dir}/WEB-INF" />
-		<copy file="${teamserver.sample.dir}/dcclient.war" todir="${build.dir}" />
+		<copy file="${teamserver.sample.dir}/decisioncenter.war" todir="${build.dir}" />
 		<!-- repack for BC  -->
 		<copy file="${build.dir}/sourceBCWar/WEB-INF/web.xml" todir="${webresources.dir}/WEB-INF" />
 		<repackage-war 
-			sourceWar="${build.dir}/dcclient.war" 
-			targetWar="${build.dir}/dcclient.war" 
+			sourceWar="${build.dir}/decisioncenter.war" 
+			targetWar="${build.dir}/decisioncenter.war" 
 			additionalJars="${build.dir}/lib/servervaluetranslator.jar" 
 			webResourcesDir="${webresources.dir}">
 		</repackage-war>
@@ -78,7 +78,7 @@
 	<target name="getDescriptor">
 		<!-- Get the original descriptor -->
 		<mkdir dir="${build.dir}/sourceBCWar" />
-		<unzip src="${teamserver.sample.dir}/dcclient.war" dest="${build.dir}/sourceBCWar">
+		<unzip src="${teamserver.sample.dir}/decisioncenter.war" dest="${build.dir}/sourceBCWar">
 			<patternset>
 				<include name="WEB-INF/web.xml" />
 			</patternset>
@@ -129,7 +129,7 @@
 
 	<!-- D E P L O Y -->
 	<target name="deploy" description="Deploy the custom WAR">
-		<module.deploy path="${build.dir}/dcclient.war"/>		
+		<module.deploy path="${build.dir}/decisioncenter.war"/>		
 		<echo>Application ready. You can now sign in to Decision Center.</echo>
 	</target>
 
