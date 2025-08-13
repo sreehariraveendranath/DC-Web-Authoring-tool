@@ -1,7 +1,7 @@
 # Web-Authoring-custom-value-editor-integration
 
 ## Features
-This is the source code of dcclient Web Authoring app after enhanced to include custom value editor for action rule and decision table.
+This is the source code of dcclient Web Authoring app after enhanced to include custom value editor for action rule and decision table, vocabulary suggestion based on rule category in rule editor.
 
 <img width="1295" alt="Screenshot 2025-05-09 at 4 06 37 PM" src="https://github.ibm.com/odm-l3-services/Web-Authoring-custom-value-editor-integration/assets/450701/c13206ae-75eb-4777-8111-e53688227400">
 
